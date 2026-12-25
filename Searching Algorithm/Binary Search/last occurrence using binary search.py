@@ -1,0 +1,17 @@
+class Solution:
+    def search(self,arr,target):
+        left=0
+        right=len(arr)-1
+        result=-1
+        while left<=right:
+            mid=(left+right)//2
+            if arr[mid]==target:
+                result=mid
+                left=mid+1
+            elif arr[mid]<target:
+                left=mid+1
+            else:
+                right=mid-1
+        return result
+obj=Solution()
+print(obj.search([0,1,2,3,3,3,5,6],3)) 
